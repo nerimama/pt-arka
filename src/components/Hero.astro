@@ -36,29 +36,31 @@ import { companyInfo, keyMetrics } from '../data/arkaData';
           </div>
         </div>
 
-        <!-- Main Program Headline -->
-        <div class="space-y-2">
+        <!-- Main Program Headline & Full Project Title -->
+        <div class="space-y-3">
           <div class="text-xs font-black uppercase tracking-widest text-amber-400">
             {companyInfo.programName}
           </div>
+          
           <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
             Pengelolaan Lahan Agroforestri 
             <span class="block gold-gradient-text mt-1">
               Multistrata Lereng 60°
             </span>
-            <span class="text-emerald-300 font-bold text-xl sm:text-2xl md:text-3xl block mt-2 leading-snug">
-              {companyInfo.programSubtitle}
-            </span>
           </h1>
+
+          <p class="text-emerald-300 font-bold text-lg sm:text-xl md:text-2xl leading-snug">
+            Proyek Pengembangan Kawasan Agroforestri Terpadu Berbasis Konservasi, Digitalisasi, dan Energi Terbarukan
+          </p>
         </div>
 
         <!-- Tagline / Subtitle -->
-        <p class="text-lg sm:text-xl text-stone-300 max-w-3xl font-light leading-relaxed">
+        <p class="text-base sm:text-lg text-stone-300 max-w-3xl font-light leading-relaxed">
           "{companyInfo.tagline}"
         </p>
 
         <!-- CTA Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-4">
+        <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-2">
           <a 
             href="#rab" 
             class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold text-emerald-950 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 rounded-2xl hover:from-amber-300 hover:to-amber-500 shadow-xl shadow-amber-900/40 hover:shadow-amber-500/50 hover:-translate-y-1 transition-all"
@@ -80,17 +82,17 @@ import { companyInfo, keyMetrics } from '../data/arkaData';
           </a>
         </div>
 
-        <!-- Quick Summary Note -->
-        <div class="pt-2 flex items-center justify-center md:justify-start space-x-4 text-xs text-stone-400">
-          <div class="flex items-center space-x-1">
+        <!-- Location Badge Highlight -->
+        <div class="pt-2 flex items-center justify-center md:justify-start space-x-4 text-xs sm:text-sm text-stone-300">
+          <div class="flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/50">
             <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span>Lokasi: {companyInfo.location}</span>
+            <span>Lokasi: <strong class="text-amber-400">Wilayah Sulawesi</strong></span>
           </div>
           <span>•</span>
-          <div class="flex items-center space-x-1">
+          <div class="flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-emerald-950/80 border border-emerald-700/50">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
@@ -150,7 +152,7 @@ import { companyInfo, keyMetrics } from '../data/arkaData';
             </div>
             <div>
               <div class="text-xs font-bold text-amber-400">Master Plan 2026–2036</div>
-              <div class="text-[11px] text-stone-300">Skema Tripartit Berkelanjutan BUMDes</div>
+              <div class="text-[11px] text-stone-300">Wilayah Sulawesi • Skema BUMDes</div>
             </div>
           </div>
           <a href="#rab" class="text-xs font-bold text-amber-400 hover:text-amber-300 underline">Detail →</a>

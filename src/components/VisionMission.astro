@@ -15,10 +15,10 @@ import { companyInfo, visionPillars } from '../data/arkaData';
         <span>Arah Strategis & Filosofi</span>
       </div>
       <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-        Visi & 3 Pilar Utama <span class="gold-gradient-text">PT ARKA</span>
+        Visi & 3 Pilar Utama <span class="gold-gradient-text">{companyInfo.shortName}</span>
       </h2>
       <p class="text-stone-300 text-base sm:text-lg font-light">
-        Fondasi kokoh mengintegrasikan konservasi lingkungan lereng, inovasi teknologi terbarukan, dan skema sosial inklusif.
+        {companyInfo.projectName} • <strong class="text-amber-400">Lokasi Wilayah Sulawesi</strong>
       </p>
     </div>
 
@@ -34,8 +34,8 @@ import { companyInfo, visionPillars } from '../data/arkaData';
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
             </svg>
           </div>
-          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Visi Utama</span>
-          <span class="text-xs text-stone-400">Model Nasional Agroforestri</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Visi Utama Proyek</span>
+          <span class="text-xs text-stone-400">ARKA Smart Agroforestry</span>
         </div>
 
         <div class="lg:col-span-9 space-y-3">
@@ -45,7 +45,7 @@ import { companyInfo, visionPillars } from '../data/arkaData';
           <div class="flex items-center space-x-3 text-xs text-emerald-400 font-semibold pt-2">
             <span class="px-2.5 py-0.5 rounded bg-emerald-900/60 border border-emerald-700/50">Standar Proyek 2026</span>
             <span>•</span>
-            <span>Sulawesi Selatan, Indonesia</span>
+            <span class="text-amber-400 font-bold">Lokasi Wilayah Sulawesi, Indonesia</span>
           </div>
         </div>
       </div>
