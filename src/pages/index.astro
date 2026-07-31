@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import VisionMission from '../components/VisionMission.astro';
+import TechInnovation from '../components/TechInnovation.astro';
+import Commodities from '../components/Commodities.astro';
+import Partnership from '../components/Partnership.astro';
+import BudgetRAB from '../components/BudgetRAB.astro';
+import Roadmap from '../components/Roadmap.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+import { companyInfo } from '../data/arkaData';
+---
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- SEO Primary Meta Tags -->
+    <title>PT ARKA NAGA WULENG TANETE TIAN XIA - Agroforestri Multistrata Lereng 60°</title>
+    <meta name="title" content="PT ARKA NAGA WULENG TANETE TIAN XIA - Agroforestri Multistrata Lereng 60°" />
+    <meta name="description" content="Pengelolaan Lahan Agroforestri Multistrata Lereng 60° Berbasis PLTS Off-Grid 5 kWp & Pompanisasi Vertikal (1.5 Ha, Sulawesi Selatan, Standar Proyek 2026)." />
+    <meta name="keywords" content="PT ARKA, Agroforestri, Lereng 60, PLTS Off-Grid, Pompanisasi Vertikal, Rempah Ekspor, Cabe Jamu, Kapulaga India, Sereh Wangi, BUMDes, Sulawesi Selatan" />
+    <meta name="author" content="PT ARKA NAGA WULENG TANETE TIAN XIA" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PT ARKA - Company Profile & Investment Landing Page 2026" />
+    <meta property="og:description" content="Pengelolaan Lahan Agroforestri Multistrata Lereng 60° Berbasis PLTS & Pompanisasi Vertikal. Total Investasi Rp 271.7 Juta." />
+    <meta property="og:image" content="/images/hero-slope.png" />
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  </head>
+
+  <body class="bg-[#061F12] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950">
+    <!-- Navigation Header -->
+    <Navbar />
+
+    <!-- Main Content Flow -->
+    <main>
+      <Hero />
+      <VisionMission />
+      <TechInnovation />
+      <Commodities />
+      <Partnership />
+      <BudgetRAB />
+      <Roadmap />
+      <ContactForm />
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </body>
+</html>

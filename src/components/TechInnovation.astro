@@ -1,0 +1,114 @@
+---
+import { techInnovations } from '../data/arkaData';
+---
+
+<section id="teknologi" class="py-24 relative overflow-hidden bg-[#061F12]">
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+      <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full badge-emerald text-xs font-bold tracking-widest uppercase">
+        <span>Inovasi Teknis Proyek 2026</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+        Tantangan Topografi <span class="emerald-gradient-text">& Solusi Teknologi</span>
+      </h2>
+      <p class="text-stone-300 text-base sm:text-lg font-light">
+        Mengubah risiko lereng terjal 60° dan keterbatasan air elevasi tinggi menjadi kawasan produktif rempah kelas dunia.
+      </p>
+    </div>
+
+    <!-- Tech Showcase Grid (Image + Cards) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+      
+      <!-- Tech Image Render Card -->
+      <div class="lg:col-span-6 relative rounded-3xl overflow-hidden glass-card border border-emerald-500/40 shadow-2xl group">
+        <img 
+          src="/images/tech-plts-pump.png" 
+          alt="PLTS Off-Grid 5 kWp & Vertical Pumping System PT ARKA" 
+          class="w-full h-[450px] object-cover transform group-hover:scale-105 transition-transform duration-700 filter brightness-90 contrast-105"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#061F12] via-[#061F12]/30 to-transparent"></div>
+        
+        <!-- Overlay Tech Badge -->
+        <div class="absolute bottom-6 left-6 right-6 glass-card p-4 rounded-2xl border border-amber-500/40 backdrop-blur-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500 flex items-center justify-center text-amber-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">PLTS Off-Grid 5 kWp & Irigasi Vertikal</h4>
+                <p class="text-xs text-stone-300">Head Pompa Submersible 80 Meter • 0 Biaya BBM</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 text-xs font-extrabold border border-amber-500/40">
+              SOLUSI 2026
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Innovation Details Column -->
+      <div class="lg:col-span-6 space-y-8">
+        {techInnovations.map((item) => (
+          <div class="glass-card glass-card-hover p-6 sm:p-8 rounded-3xl border border-emerald-800/40 space-y-4">
+            
+            <!-- Challenge vs Solution Split Header -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-emerald-800/50">
+              
+              <!-- Challenge Side -->
+              <div class="bg-red-950/30 p-3.5 rounded-2xl border border-red-800/30 space-y-1">
+                <span class="text-[10px] font-black uppercase text-red-400 tracking-wider flex items-center">
+                  <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  {item.challengeTitle}
+                </span>
+                <p class="text-xs text-stone-300 font-light">
+                  {item.challengeDesc}
+                </p>
+              </div>
+
+              <!-- Solution Side -->
+              <div class="bg-emerald-950/50 p-3.5 rounded-2xl border border-emerald-500/30 space-y-1">
+                <span class="text-[10px] font-black uppercase text-emerald-400 tracking-wider flex items-center">
+                  <svg class="w-3.5 h-3.5 mr-1 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Solusi: {item.solutionTitle}
+                </span>
+                <p class="text-xs text-stone-200 font-medium">
+                  {item.solutionDesc}
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Technical Bullet Specs -->
+            <div class="space-y-2">
+              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider block">
+                Spesifikasi & Keunggulan Teknis:
+              </span>
+              <ul class="space-y-2">
+                {item.techSpecs.map((spec) => (
+                  <li class="flex items-start text-xs text-stone-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-1.5 mr-2.5"></span>
+                    <span>{spec}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+          </div>
+        ))}
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

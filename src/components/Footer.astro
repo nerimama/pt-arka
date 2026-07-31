@@ -1,0 +1,77 @@
+---
+import { companyInfo } from '../data/arkaData';
+---
+
+<footer class="bg-[#04150C] border-t border-emerald-900/60 pt-16 pb-12 text-stone-400 text-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+      
+      <!-- Brand & Info Column -->
+      <div class="md:col-span-5 space-y-4">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 via-emerald-800 to-amber-600 p-0.5 shadow-lg">
+            <div class="w-full h-full bg-emerald-950 rounded-[10px] flex items-center justify-center">
+              <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18m9-9H3m14-6l-5-5-5 5m10 12l-5 5-5-5" />
+              </svg>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-black text-lg tracking-wider text-white">
+              PT ARKA
+            </span>
+            <span class="text-[10px] text-emerald-400 font-medium tracking-tight uppercase">
+              NAGA WULENG TANETE TIAN XIA
+            </span>
+          </div>
+        </div>
+
+        <p class="text-stone-400 leading-relaxed max-w-sm font-light">
+          Pengelolaan Lahan Agroforestri Multistrata Lereng 60° Berbasis PLTS Off-Grid & Pompanisasi Vertikal di Sulawesi Selatan. Standar Proyek 2026.
+        </p>
+
+        <div class="pt-2 text-stone-300">
+          📍 Sulawesi Selatan, Indonesia
+        </div>
+      </div>
+
+      <!-- Links Column 1: Navigasi -->
+      <div class="md:col-span-3 space-y-3">
+        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Navigasi Utama</h4>
+        <ul class="space-y-2 font-medium">
+          <li><a href="#visi-misi" class="hover:text-amber-400 transition-colors">Visi & 3 Pilar Strategis</a></li>
+          <li><a href="#teknologi" class="hover:text-amber-400 transition-colors">Inovasi PLTS & Pompanisasi</a></li>
+          <li><a href="#komoditas" class="hover:text-amber-400 transition-colors">Katalog Rempah (Fase 1 & 2)</a></li>
+          <li><a href="#kemitraan" class="hover:text-amber-400 transition-colors">Model Tripartit BUMDes</a></li>
+          <li><a href="#rab" class="hover:text-amber-400 transition-colors">RAB Standar 2026</a></li>
+          <li><a href="#rencana-kerja" class="hover:text-amber-400 transition-colors">Roadmap Rencana Kerja</a></li>
+        </ul>
+      </div>
+
+      <!-- Links Column 2: Legal & Disclaimer -->
+      <div class="md:col-span-4 space-y-3">
+        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Catatan Investasi</h4>
+        <p class="text-[11px] text-stone-400 leading-relaxed font-light">
+          Dokumen proposal dan proyeksi keuangan RAB 2026 disiapkan untuk tujuan studi kelayakan dan diskusi kemitraan resmi dengan BUMDes serta investor terakreditasi. 
+        </p>
+        <div class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-800/40 text-[10px] text-emerald-300">
+          ✓ Terverifikasi Standar Proyek Konservasi Agroforestri 2026
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright Divider -->
+    <div class="pt-8 border-t border-emerald-900/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-500">
+      <div>
+        Copyright © 2026 <strong class="text-stone-300">{companyInfo.name}</strong>. All rights reserved.
+      </div>
+      <div class="flex space-x-6">
+        <a href="#" class="hover:text-amber-400">Privasi & Syarat</a>
+        <a href="#" class="hover:text-amber-400">Dokumen Legal BUMDes</a>
+      </div>
+    </div>
+
+  </div>
+</footer>

@@ -1,0 +1,115 @@
+---
+import { companyInfo, visionPillars } from '../data/arkaData';
+---
+
+<section id="visi-misi" class="py-24 relative overflow-hidden bg-gradient-to-b from-[#061F12] via-[#082E1B] to-[#061F12]">
+  
+  <!-- Subtle Background Grid Accent -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,#0B4F2C15_1px,transparent_1px),linear-gradient(to_bottom,#0B4F2C15_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+      <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full badge-gold text-xs font-bold tracking-widest uppercase">
+        <span>Arah Strategis & Filosofi</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+        Visi & 3 Pilar Utama <span class="gold-gradient-text">PT ARKA</span>
+      </h2>
+      <p class="text-stone-300 text-base sm:text-lg font-light">
+        Fondasi kokoh mengintegrasikan konservasi lingkungan lereng, inovasi teknologi terbarukan, dan skema sosial inklusif.
+      </p>
+    </div>
+
+    <!-- Vision Executive Hero Card -->
+    <div class="glass-card p-8 sm:p-10 rounded-3xl border border-emerald-500/40 relative mb-16 shadow-2xl overflow-hidden bg-gradient-to-r from-emerald-950/80 via-emerald-900/60 to-emerald-950/80">
+      <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-3 flex flex-col items-center text-center lg:text-left lg:items-start space-y-2 border-b lg:border-b-0 lg:border-r border-emerald-700/40 pb-6 lg:pb-0 lg:pr-8">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 mb-2">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Visi Utama</span>
+          <span class="text-xs text-stone-400">Model Nasional Agroforestri</span>
+        </div>
+
+        <div class="lg:col-span-9 space-y-3">
+          <p class="text-xl sm:text-2xl md:text-3xl font-medium text-white italic leading-relaxed">
+            "{companyInfo.vision}"
+          </p>
+          <div class="flex items-center space-x-3 text-xs text-emerald-400 font-semibold pt-2">
+            <span class="px-2.5 py-0.5 rounded bg-emerald-900/60 border border-emerald-700/50">Standar Proyek 2026</span>
+            <span>•</span>
+            <span>Sulawesi Selatan, Indonesia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Pillars Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {visionPillars.map((pillar, idx) => (
+        <div class="glass-card glass-card-hover p-8 rounded-3xl flex flex-col justify-between border border-emerald-800/40 relative group">
+          <div class="space-y-4">
+            
+            <!-- Pillar Number & Icon -->
+            <div class="flex items-center justify-between">
+              <span class="text-4xl font-black text-emerald-800/60 group-hover:text-amber-500/40 transition-colors">
+                0{idx + 1}
+              </span>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-900/80 border border-emerald-600/30 flex items-center justify-center text-amber-400 group-hover:border-amber-500/50 transition-colors">
+                {pillar.icon === 'shield-check' && (
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                )}
+                {pillar.icon === 'zap' && (
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                )}
+                {pillar.icon === 'users' && (
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                )}
+              </div>
+            </div>
+
+            <!-- Pillar Title & Subtitle -->
+            <div>
+              <span class="text-xs font-bold text-amber-400 uppercase tracking-wide block mb-1">
+                {pillar.subtitle}
+              </span>
+              <h3 class="text-2xl font-bold text-white group-hover:text-amber-300 transition-colors">
+                {pillar.title}
+              </h3>
+            </div>
+
+            <!-- Pillar Description -->
+            <p class="text-stone-300 text-sm leading-relaxed font-light">
+              {pillar.description}
+            </p>
+
+          </div>
+
+          <!-- Highlight Box -->
+          <div class="mt-6 pt-4 border-t border-emerald-800/50 flex items-center space-x-2 text-xs text-emerald-300">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>{pillar.highlightText}</span>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+
+</section>

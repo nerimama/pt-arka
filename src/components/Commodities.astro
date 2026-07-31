@@ -1,0 +1,232 @@
+---
+import { commodities } from '../data/arkaData';
+---
+
+<section id="komoditas" class="py-24 relative overflow-hidden bg-gradient-to-b from-[#061F12] via-[#09361F] to-[#061F12]">
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+      <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full badge-gold text-xs font-bold tracking-widest uppercase">
+        <span>Katalog Rempah & Diversifikasi</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+        Komoditas Agroforestri <span class="gold-gradient-text">Multistrata</span>
+      </h2>
+      <p class="text-stone-300 text-base sm:text-lg font-light">
+        Perpaduan komoditas ekspor bernilai ekonomi tinggi pada Fase 1 dan diversifikasi pelindung lereng pada Fase 2.
+      </p>
+    </div>
+
+    <!-- Filter Tab Buttons -->
+    <div class="flex justify-center space-x-2 sm:space-x-4 mb-12">
+      <button 
+        id="tab-all"
+        class="tab-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-500 text-emerald-950 shadow-lg"
+      >
+        Semua Komoditas
+      </button>
+      <button 
+        id="tab-fase1"
+        class="tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all glass-card text-stone-300 hover:text-amber-400 border border-emerald-800/40"
+      >
+        Fase 1 (Utama)
+      </button>
+      <button 
+        id="tab-fase2"
+        class="tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all glass-card text-stone-300 hover:text-amber-400 border border-emerald-800/40"
+      >
+        Fase 2 (Diversifikasi)
+      </button>
+    </div>
+
+    <!-- Commodity Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {commodities.map((crop) => (
+        <div 
+          class={`commodity-card glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between border border-emerald-800/40 group`}
+          data-category={crop.category}
+        >
+          <div>
+            <!-- Crop Image Banner -->
+            <div class="relative h-56 overflow-hidden">
+              <img 
+                src={crop.image} 
+                alt={crop.name} 
+                class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#061F12] via-transparent to-transparent"></div>
+              
+              <!-- Category Badge -->
+              <span class={`absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                crop.category === 'fase1' ? 'badge-amber bg-amber-500/80 text-emerald-950 font-extrabold' : 'badge-emerald bg-emerald-900/80 text-emerald-300'
+              }`}>
+                {crop.category === 'fase1' ? 'Fase 1 • Komoditas Utama' : 'Fase 2 • Diversifikasi'}
+              </span>
+            </div>
+
+            <!-- Card Content Body -->
+            <div class="p-6 space-y-3">
+              <div>
+                <span class="text-xs italic text-amber-400 font-medium block">
+                  {crop.latinName}
+                </span>
+                <h3 class="text-xl font-extrabold text-white group-hover:text-amber-300 transition-colors">
+                  {crop.name}
+                </h3>
+              </div>
+
+              <p class="text-xs text-stone-300 line-clamp-3 font-light leading-relaxed">
+                {crop.description}
+              </p>
+
+              <!-- Harvest Period Box -->
+              <div class="bg-emerald-950/70 p-3 rounded-xl border border-emerald-800/40 flex items-center space-x-2 text-[11px] text-emerald-300">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="font-medium">{crop.harvestPeriod}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer Action -->
+          <div class="p-6 pt-0">
+            <button 
+              type="button" 
+              class="open-crop-modal w-full py-2.5 px-4 text-xs font-bold text-emerald-950 bg-amber-500 rounded-xl hover:bg-amber-400 transition-colors flex items-center justify-center space-x-1"
+              data-crop-id={crop.id}
+            >
+              <span>Detail Spesifikasi & Pasar</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+
+  <!-- Crop Detail Modal Dialog -->
+  <div id="crop-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card max-w-2xl w-full rounded-3xl border border-amber-500/50 p-6 sm:p-8 space-y-6 relative max-h-[90vh] overflow-y-auto">
+      <button 
+        id="close-crop-modal" 
+        class="absolute top-4 right-4 p-2 text-stone-400 hover:text-white rounded-full bg-emerald-950/80 border border-emerald-800"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-content" class="space-y-4">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  import { commodities } from '../data/arkaData';
+
+  // Filtering Logic
+  const tabAll = document.getElementById('tab-all');
+  const tabFase1 = document.getElementById('tab-fase1');
+  const tabFase2 = document.getElementById('tab-fase2');
+  const cards = document.querySelectorAll('.commodity-card');
+
+  const setTabActive = (activeBtn: HTMLElement | null) => {
+    [tabAll, tabFase1, tabFase2].forEach(btn => {
+      if (btn) {
+        btn.classList.remove('bg-amber-500', 'text-emerald-950', 'shadow-lg');
+        btn.classList.add('glass-card', 'text-stone-300');
+      }
+    });
+    if (activeBtn) {
+      activeBtn.classList.remove('glass-card', 'text-stone-300');
+      activeBtn.classList.add('bg-amber-500', 'text-emerald-950', 'shadow-lg');
+    }
+  };
+
+  tabAll?.addEventListener('click', () => {
+    setTabActive(tabAll);
+    cards.forEach(card => (card as HTMLElement).style.display = 'flex');
+  });
+
+  tabFase1?.addEventListener('click', () => {
+    setTabActive(tabFase1);
+    cards.forEach(card => {
+      const el = card as HTMLElement;
+      el.style.display = el.dataset.category === 'fase1' ? 'flex' : 'none';
+    });
+  });
+
+  tabFase2?.addEventListener('click', () => {
+    setTabActive(tabFase2);
+    cards.forEach(card => {
+      const el = card as HTMLElement;
+      el.style.display = el.dataset.category === 'fase2' ? 'flex' : 'none';
+    });
+  });
+
+  // Modal Logic
+  const modal = document.getElementById('crop-modal');
+  const modalContent = document.getElementById('modal-content');
+  const closeModalBtn = document.getElementById('close-crop-modal');
+
+  document.querySelectorAll('.open-crop-modal').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cropId = btn.getAttribute('data-crop-id');
+      const item = commodities.find(c => c.id === cropId);
+      if (item && modalContent && modal) {
+        modalContent.innerHTML = `
+          <div class="relative h-48 rounded-2xl overflow-hidden mb-4">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#061F12] to-transparent"></div>
+            <div class="absolute bottom-3 left-4">
+              <span class="text-xs italic text-amber-400 font-bold block">${item.latinName}</span>
+              <h3 class="text-2xl font-black text-white">${item.name}</h3>
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            <div class="bg-amber-500/15 p-3 rounded-xl border border-amber-500/40 text-xs text-amber-300 font-medium">
+              🏷️ <strong>Tagline:</strong> ${item.tagline}
+            </div>
+
+            <p class="text-xs text-stone-300 leading-relaxed font-light">${item.description}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-emerald-950 p-3 rounded-xl border border-emerald-800">
+                <span class="text-amber-400 font-bold block mb-0.5">📈 Potensi Pasar:</span>
+                <span class="text-stone-200">${item.marketPotential}</span>
+              </div>
+              <div class="bg-emerald-950 p-3 rounded-xl border border-emerald-800">
+                <span class="text-emerald-400 font-bold block mb-0.5">🌱 Manfaat Ekologis:</span>
+                <span class="text-stone-200">${item.ecoBenefit}</span>
+              </div>
+            </div>
+
+            <div class="pt-2 space-y-1.5">
+              <span class="text-xs font-bold text-white uppercase tracking-wider block">Fitur & Keunggulan Utama:</span>
+              <ul class="space-y-1 text-xs text-stone-300">
+                ${item.features.map(f => `<li class="flex items-center"><span class="w-1.5 h-1.5 bg-amber-400 rounded-full mr-2"></span>${f}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+      }
+    });
+  });
+
+  closeModalBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.add('hidden');
+  });
+</script>

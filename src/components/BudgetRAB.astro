@@ -1,0 +1,178 @@
+---
+import { rabItems, companyInfo } from '../data/arkaData';
+---
+
+<section id="rab" class="py-24 relative overflow-hidden bg-gradient-to-b from-[#061F12] via-[#082E1B] to-[#061F12]">
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+      <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full badge-gold text-xs font-bold tracking-widest uppercase">
+        <span>Transparansi Biaya & Investasi</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+        Rencana Anggaran Biaya <span class="gold-gradient-text">(RAB 2026)</span>
+      </h2>
+      <p class="text-stone-300 text-base sm:text-lg font-light">
+        Rincian alokasi kapital 1.5 Ha lahan lereng 60° berbasis standar harga & teknologi 2026.
+      </p>
+    </div>
+
+    <!-- Total Investment Highlight Header Banner -->
+    <div class="glass-card p-6 sm:p-8 rounded-3xl border border-amber-500/40 mb-10 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-amber-950/40 via-emerald-950/80 to-amber-950/40 shadow-2xl">
+      <div class="space-y-1 text-center md:text-left">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Total Nilai Investasi Proyek</span>
+        <div class="text-3xl sm:text-4xl lg:text-5xl font-black text-white gold-gradient-text">
+          {companyInfo.formattedInvestment}
+        </div>
+        <p class="text-xs text-stone-300">
+          (Dua Ratus Tujuh Puluh Satu Juta Tujuh Ratus Ribu Rupiah)
+        </p>
+      </div>
+
+      <!-- Financial Metrics Badges -->
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="bg-emerald-950/80 p-3 rounded-2xl border border-emerald-700/50">
+          <span class="text-[10px] text-stone-400 uppercase font-bold block">BEP (Payback)</span>
+          <span class="text-base font-extrabold text-amber-400">2.4 Tahun</span>
+        </div>
+        <div class="bg-emerald-950/80 p-3 rounded-2xl border border-emerald-700/50">
+          <span class="text-[10px] text-stone-400 uppercase font-bold block">Proyeksi IRR</span>
+          <span class="text-base font-extrabold text-emerald-400">28.5%</span>
+        </div>
+        <div class="bg-emerald-950/80 p-3 rounded-2xl border border-emerald-700/50">
+          <span class="text-[10px] text-stone-400 uppercase font-bold block">Life-Time PLTS</span>
+          <span class="text-base font-extrabold text-white">25 Tahun</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Category Filters Bar -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+      
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button class="rab-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-emerald-950 shadow" data-cat="all">
+          Semua Item
+        </button>
+        <button class="rab-filter-btn px-4 py-2 rounded-xl text-xs font-bold glass-card text-stone-300 hover:text-amber-400" data-cat="Persiapan & Infrastruktur">
+          Infrastruktur
+        </button>
+        <button class="rab-filter-btn px-4 py-2 rounded-xl text-xs font-bold glass-card text-stone-300 hover:text-amber-400" data-cat="Teknologi Energi & Air">
+          PLTS & Irigasi
+        </button>
+        <button class="rab-filter-btn px-4 py-2 rounded-xl text-xs font-bold glass-card text-stone-300 hover:text-amber-400" data-cat="Agrikultur & Bibit">
+          Bibit & Organik
+        </button>
+        <button class="rab-filter-btn px-4 py-2 rounded-xl text-xs font-bold glass-card text-stone-300 hover:text-amber-400" data-cat="Operasional & Manpower">
+          Operasional
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full sm:w-64">
+        <input 
+          id="rab-search"
+          type="text" 
+          placeholder="Cari komponen RAB..." 
+          class="w-full pl-9 pr-4 py-2 text-xs bg-emerald-950/80 border border-emerald-700/50 rounded-xl text-white placeholder-stone-400 focus:outline-none focus:border-amber-500"
+        />
+        <svg class="w-4 h-4 text-stone-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+
+    </div>
+
+    <!-- Interactive RAB Table -->
+    <div class="glass-card rounded-3xl border border-emerald-800/40 overflow-hidden shadow-2xl">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-emerald-950/90 text-amber-400 uppercase tracking-wider font-extrabold border-b border-emerald-800/60">
+            <tr>
+              <th class="py-4 px-6">No</th>
+              <th class="py-4 px-6">Kategori & Deskripsi komponen</th>
+              <th class="py-4 px-6">Spesifikasi Teknis</th>
+              <th class="py-4 px-6 text-right">Alokasi (%)</th>
+              <th class="py-4 px-6 text-right">Biaya (Rp)</th>
+            </tr>
+          </thead>
+          <tbody id="rab-table-body" class="divide-y divide-emerald-900/40 text-stone-200">
+            {rabItems.map((item, idx) => (
+              <tr class="rab-row hover:bg-emerald-900/40 transition-colors" data-category={item.category} data-search={item.description.toLowerCase() + item.specification.toLowerCase()}>
+                <td class="py-4 px-6 font-bold text-amber-500/80">{idx + 1}</td>
+                <td class="py-4 px-6 space-y-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-900/80 text-emerald-300 border border-emerald-700/40 inline-block">
+                    {item.category}
+                  </span>
+                  <div class="font-bold text-white text-sm">{item.description}</div>
+                </td>
+                <td class="py-4 px-6 text-stone-300 font-light max-w-xs">{item.specification}</td>
+                <td class="py-4 px-6 text-right">
+                  <div class="flex items-center justify-end space-x-2">
+                    <div class="w-16 bg-emerald-950 h-2 rounded-full overflow-hidden border border-emerald-800">
+                      <div class="bg-amber-400 h-full rounded-full" style={`width: ${item.percentage * 3}%`}></div>
+                    </div>
+                    <span class="font-bold text-amber-400">{item.percentage}%</span>
+                  </div>
+                </td>
+                <td class="py-4 px-6 text-right font-black text-white text-sm">
+                  Rp {item.cost.toLocaleString('id-ID')}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot class="bg-emerald-950 font-black text-white text-sm border-t-2 border-amber-500/50">
+            <tr>
+              <td colspan="4" class="py-5 px-6 text-right uppercase tracking-wider text-amber-400">Total Nilai Investasi (RAB Standar 2026):</td>
+              <td class="py-5 px-6 text-right text-lg gold-gradient-text">
+                Rp {companyInfo.totalInvestment.toLocaleString('id-ID')}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  // RAB Filtering and Search Logic
+  const filterBtns = document.querySelectorAll('.rab-filter-btn');
+  const searchInput = document.getElementById('rab-search') as HTMLInputElement | null;
+  const rows = document.querySelectorAll('.rab-row');
+
+  let currentCategory = 'all';
+  let currentSearch = '';
+
+  const filterRows = () => {
+    rows.forEach(row => {
+      const el = row as HTMLElement;
+      const catMatch = currentCategory === 'all' || el.dataset.category === currentCategory;
+      const searchMatch = !currentSearch || (el.dataset.search && el.dataset.search.includes(currentSearch));
+      el.style.display = (catMatch && searchMatch) ? '' : 'none';
+    });
+  };
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-amber-500', 'text-emerald-950', 'shadow');
+        b.classList.add('glass-card', 'text-stone-300');
+      });
+      btn.classList.remove('glass-card', 'text-stone-300');
+      btn.classList.add('bg-amber-500', 'text-emerald-950', 'shadow');
+
+      currentCategory = btn.getAttribute('data-cat') || 'all';
+      filterRows();
+    });
+  });
+
+  searchInput?.addEventListener('input', (e) => {
+    currentSearch = (e.target as HTMLInputElement).value.toLowerCase().trim();
+    filterRows();
+  });
+</script>

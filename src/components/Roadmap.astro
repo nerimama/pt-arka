@@ -1,0 +1,92 @@
+---
+import { roadmapStages } from '../data/arkaData';
+---
+
+<section id="rencana-kerja" class="py-24 relative overflow-hidden bg-[#061F12]">
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+      <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full badge-emerald text-xs font-bold tracking-widest uppercase">
+        <span>Roadmap & Execution Plan</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+        Rencana Kerja Konsultan <span class="emerald-gradient-text">Tahapan Proyek</span>
+      </h2>
+      <p class="text-stone-300 text-base sm:text-lg font-light">
+        Tahapan terstruktur dari kelayakan teknis, perancangan teknik detail, hingga paket investasi siap eksekusi.
+      </p>
+    </div>
+
+    <!-- Timeline Grid Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {roadmapStages.map((stageItem, index) => (
+        <div class="glass-card glass-card-hover p-6 rounded-3xl border border-emerald-800/40 flex flex-col justify-between relative">
+          
+          <div class="space-y-4">
+            
+            <!-- Stage Tag & Status -->
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
+                {stageItem.stage}
+              </span>
+              
+              <span class={`text-[10px] font-bold px-2.5 py-0.5 rounded-md ${
+                stageItem.status === 'Complete' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' :
+                stageItem.status === 'In Progress' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse' :
+                'bg-stone-800 text-stone-400 border border-stone-700'
+              }`}>
+                {stageItem.status === 'Complete' ? '✓ Selesai' : stageItem.status === 'In Progress' ? '⚡ Sedang Berjalan' : '📋 Direncakan'}
+              </span>
+            </div>
+
+            <!-- Title & Duration -->
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">
+                {stageItem.title}
+              </h3>
+              <span class="text-xs text-emerald-400 font-semibold flex items-center">
+                <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Target: {stageItem.duration}
+              </span>
+            </div>
+
+            <!-- Description -->
+            <p class="text-xs text-stone-300 leading-relaxed font-light">
+              {stageItem.description}
+            </p>
+
+            <!-- Deliverables Checklist -->
+            <div class="pt-2 space-y-2">
+              <span class="text-[11px] font-bold text-stone-300 uppercase tracking-wider block">
+                Deliverables / Output:
+              </span>
+              <ul class="space-y-1.5">
+                {stageItem.deliverables.map((deliv) => (
+                  <li class="flex items-start text-xs text-stone-300">
+                    <svg class="w-3.5 h-3.5 text-amber-400 shrink-0 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>{deliv}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- Card Step Indicator -->
+          <div class="mt-6 pt-3 border-t border-emerald-800/40 text-right text-[10px] text-stone-400 font-bold">
+            Tahap 0{index + 1} dari 04
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+
+</section>
