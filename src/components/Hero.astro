@@ -24,24 +24,33 @@ import { companyInfo, keyMetrics } from '../data/arkaData';
       <!-- Left Column: Hero Text -->
       <div class="lg:col-span-8 space-y-6">
         
-        <!-- Top Badge -->
-        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full badge-emerald text-xs font-semibold tracking-wide uppercase shadow-lg">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>{companyInfo.name}</span>
-          <span class="text-emerald-500">•</span>
-          <span class="text-amber-400">Standar Proyek 2026</span>
+        <!-- Top Badges -->
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+          <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full badge-emerald text-xs font-semibold tracking-wide uppercase shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>{companyInfo.name}</span>
+          </div>
+
+          <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full badge-gold text-xs font-black tracking-widest uppercase shadow-lg">
+            <span>Motto: "{companyInfo.motto}"</span>
+          </div>
         </div>
 
-        <!-- Main Headline -->
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
-          Pengelolaan Lahan Agroforestri 
-          <span class="block gold-gradient-text mt-1">
-            Multistrata Lereng 60°
-          </span>
-          <span class="text-emerald-300 font-bold text-2xl sm:text-3xl md:text-4xl block mt-2">
-            Berbasis PLTS Off-Grid & Pompanisasi Vertikal
-          </span>
-        </h1>
+        <!-- Main Program Headline -->
+        <div class="space-y-2">
+          <div class="text-xs font-black uppercase tracking-widest text-amber-400">
+            {companyInfo.programName}
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+            Pengelolaan Lahan Agroforestri 
+            <span class="block gold-gradient-text mt-1">
+              Multistrata Lereng 60°
+            </span>
+            <span class="text-emerald-300 font-bold text-xl sm:text-2xl md:text-3xl block mt-2 leading-snug">
+              {companyInfo.programSubtitle}
+            </span>
+          </h1>
+        </div>
 
         <!-- Tagline / Subtitle -->
         <p class="text-lg sm:text-xl text-stone-300 max-w-3xl font-light leading-relaxed">
@@ -134,13 +143,13 @@ import { companyInfo, keyMetrics } from '../data/arkaData';
         <!-- Investment Standout Banner Card -->
         <div class="col-span-2 glass-card p-4 rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/40 via-emerald-950/60 to-emerald-900/40 flex items-center justify-between">
           <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-amber-400">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500 flex items-center justify-center text-amber-400">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
             </div>
             <div>
-              <div class="text-xs font-bold text-amber-400">Investment-Grade Model</div>
+              <div class="text-xs font-bold text-amber-400">Master Plan 2026–2036</div>
               <div class="text-[11px] text-stone-300">Skema Tripartit Berkelanjutan BUMDes</div>
             </div>
           </div>

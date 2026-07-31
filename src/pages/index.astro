@@ -23,16 +23,16 @@ import { companyInfo } from '../data/arkaData';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     
     <!-- SEO Primary Meta Tags -->
-    <title>PT ARKA NAGA WULENG TANETE TIAN XIA - Smart Agroforestry 2026</title>
-    <meta name="title" content="PT ARKA NAGA WULENG TANETE TIAN XIA - Smart Agroforestry 2026" />
-    <meta name="description" content="Proyek Pengembangan Kawasan Agroforestri Terpadu Berbasis Konservasi, Digitalisasi, dan Energi Terbarukan. Moto: Satu Peluru Harapan. Sulawesi Selatan." />
-    <meta name="keywords" content="PT ARKA, Deklarasi 17 Agustus, Smart Agroforestry, Lereng 60, PLTS Off-Grid, Pompanisasi Vertikal, Rempah Ekspor, Cabe Jamu, Kapulaga India, Sereh Wangi, BUMDes, Sulawesi Selatan, Barru" />
-    <meta name="author" content="PT ARKA NAGA WULENG TANETE TIAN XIA" />
+    <title>{companyInfo.name} - Master Development Plan 2026–2036</title>
+    <meta name="title" content={`${companyInfo.name} - Master Development Plan 2026–2036`} />
+    <meta name="description" content={`${companyInfo.projectName}. Motto: ${companyInfo.motto}. ${companyInfo.location}.`} />
+    <meta name="keywords" content="PT ARKA NAGA WULENG TANETE, Master Development Plan 2026-2036, SATU PELURU HARAPAN, Agroforestri Terpadu, Digitalisasi, Energi Terbarukan, Sulawesi, Lereng 60" />
+    <meta name="author" content={companyInfo.name} />
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="PT ARKA - Project Management Book & Smart Agroforestry 2026" />
-    <meta property="og:description" content="Deklarasi 17 Agustus 2026: Kemerdekaan Kelompok Tani HD. Pengelolaan Lahan Agroforestri Multistrata Lereng 60° Berbasis PLTS & Pompanisasi Vertikal." />
+    <meta property="og:title" content={`${companyInfo.name} - Master Development Plan 2026–2036`} />
+    <meta property="og:description" content={`${companyInfo.programSubtitle}. Motto: ${companyInfo.motto}.`} />
     <meta property="og:image" content="/images/hero-slope.png" />
 
     <!-- Google Fonts: Plus Jakarta Sans -->

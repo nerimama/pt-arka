@@ -84,13 +84,16 @@ export interface DocumentCode {
 }
 
 export const companyInfo = {
-  name: "PT ARKA NAGA WULENG TANETE TIAN XIA",
+  name: "PT ARKA NAGA WULENG TANETE",
   shortName: "PT ARKA",
-  motto: "Satu Peluru Harapan",
+  motto: "SATU PELURU HARAPAN",
+  projectName: "Proyek Pengembangan Kawasan Agroforestri Terpadu Berbasis Konservasi, Digitalisasi, dan Energi Terbarukan",
+  programName: "Master Development Plan 2026–2036",
+  programSubtitle: "Kawasan Agroforestri Terpadu Berbasis Konservasi, Digitalisasi, dan Energi Terbarukan",
   projectVision: "ARKA SMART AGROFORESTRY & HILL ECOSYSTEM DEVELOPMENT",
-  tagline: "Membangun masa depan rempah dunia dari akar yang kuat di Sulawesi Selatan.",
+  tagline: "Membangun masa depan rempah dunia dari akar yang kuat di wilayah Sulawesi.",
   headline: "Pengelolaan Lahan Agroforestri Multistrata Lereng 60° Berbasis PLTS Off-Grid & Pompanisasi Vertikal",
-  location: "Kabupaten Barru & Sulawesi Selatan, Indonesia",
+  location: "Wilayah Sulawesi, Indonesia",
   projectSize: "1.5 Hektar (Kawasan Percontohan)",
   standardYear: "2026",
   totalInvestment: 271700000,
@@ -117,7 +120,7 @@ export const multiYearMilestones: MultiYearMilestone[] = [
   { year: "2028", title: "Produksi Awal Rempah", description: "Panen perdana Sereh Wangi dan Cabe Jamu fase awal serta optimalisasi irigasi tetes presisi.", badge: "Fase Produksi" },
   { year: "2029", title: "Pengolahan Hasil & Atsiri", description: "Pembangunan unit penyulingan minyak atsiri dan pengolahan pasca-panen rempah grade ekspor.", badge: "Fase Downstream" },
   { year: "2030", title: "Kemitraan Pemerintah & Pasar", description: "Penguatan kerjasama strategis dengan kementerian, pemerintah daerah, serta off-taker pasar internasional.", badge: "Fase Skala Pasar" },
-  { year: "2031–2036", title: "Smart Agroforestry Center", description: "Replikasi model ke seluruh Kabupaten Barru & Sulawesi Selatan sebagai pusat pelatihan petani dan studi banding nasional.", badge: "Visi 10 Tahun" }
+  { year: "2031–2036", title: "Smart Agroforestry Center", description: "Replikasi model ke seluruh Wilayah Sulawesi sebagai pusat pelatihan petani dan studi banding nasional.", badge: "Master Plan 2026-2036" }
 ];
 
 export const standardBooks: StandardBook[] = [
@@ -296,7 +299,7 @@ export const commodities: Commodity[] = [
 
 export const partnershipRoles: PartnerRole[] = [
   {
-    title: "PT ARKA",
+    title: "PT ARKA NAGA WULENG TANETE",
     entity: "Pengelola & Off-Taker Ekspor",
     color: "emerald",
     icon: "building-2",
@@ -314,7 +317,7 @@ export const partnershipRoles: PartnerRole[] = [
     icon: "landmark",
     responsibilities: [
       "Koordinasi kelembagaan tingkat desa & Kemerdekaan Kelompok Tani HD",
-      "Pengawasan operasional lapangan dan mediasi sosial masyarakat",
+      "Pengawasan operasional lapangan dan mediation sosial masyarakat",
       "Pengelolaan dana bagi hasil desa untuk pembangunan infrastruktur lokal",
       "Integrasi program ketahanan pangan & ekonomi desa"
     ]

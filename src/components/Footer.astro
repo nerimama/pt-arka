@@ -19,20 +19,21 @@ import { companyInfo } from '../data/arkaData';
           </div>
           <div class="flex flex-col">
             <span class="font-black text-lg tracking-wider text-white">
-              PT ARKA
+              {companyInfo.shortName}
             </span>
-            <span class="text-[10px] text-emerald-400 font-medium tracking-tight uppercase">
-              NAGA WULENG TANETE TIAN XIA
+            <span class="text-[10px] text-emerald-400 font-bold tracking-tight uppercase">
+              NAGA WULENG TANETE
             </span>
           </div>
         </div>
 
         <p class="text-stone-400 leading-relaxed max-w-sm font-light">
-          Pengelolaan Lahan Agroforestri Multistrata Lereng 60° Berbasis PLTS Off-Grid & Pompanisasi Vertikal di Sulawesi Selatan. Standar Proyek 2026.
+          <strong>{companyInfo.programName}</strong><br />
+          {companyInfo.programSubtitle} di {companyInfo.location}. Standar Proyek 2026.
         </p>
 
         <div class="pt-2 text-stone-300">
-          📍 Sulawesi Selatan, Indonesia
+          📍 {companyInfo.location}
         </div>
       </div>
 
@@ -40,12 +41,13 @@ import { companyInfo } from '../data/arkaData';
       <div class="md:col-span-3 space-y-3">
         <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Navigasi Utama</h4>
         <ul class="space-y-2 font-medium">
+          <li><a href="#deklarasi" class="hover:text-amber-400 transition-colors">Deklarasi 17 Agustus</a></li>
           <li><a href="#visi-misi" class="hover:text-amber-400 transition-colors">Visi & 3 Pilar Strategis</a></li>
           <li><a href="#teknologi" class="hover:text-amber-400 transition-colors">Inovasi PLTS & Pompanisasi</a></li>
           <li><a href="#komoditas" class="hover:text-amber-400 transition-colors">Katalog Rempah (Fase 1 & 2)</a></li>
           <li><a href="#kemitraan" class="hover:text-amber-400 transition-colors">Model Tripartit BUMDes</a></li>
+          <li><a href="#digitalisasi" class="hover:text-amber-400 transition-colors">Master Plan 2026–2036</a></li>
           <li><a href="#rab" class="hover:text-amber-400 transition-colors">RAB Standar 2026</a></li>
-          <li><a href="#rencana-kerja" class="hover:text-amber-400 transition-colors">Roadmap Rencana Kerja</a></li>
         </ul>
       </div>
 
@@ -56,7 +58,7 @@ import { companyInfo } from '../data/arkaData';
           Dokumen proposal dan proyeksi keuangan RAB 2026 disiapkan untuk tujuan studi kelayakan dan diskusi kemitraan resmi dengan BUMDes serta investor terakreditasi. 
         </p>
         <div class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-800/40 text-[10px] text-emerald-300">
-          ✓ Terverifikasi Standar Proyek Konservasi Agroforestri 2026
+          ✓ Motto: "{companyInfo.motto}" • Master Plan 2026–2036
         </div>
       </div>
 
