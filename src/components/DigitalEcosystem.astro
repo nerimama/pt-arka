@@ -1,0 +1,118 @@
+---
+import { multiYearMilestones, standardBooks, documentCodes } from '../data/arkaData';
+---
+
+<section id="digitalisasi" class="py-24 relative overflow-hidden bg-[#061F12]">
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-20">
+    
+    <!-- Header 1: Target Multi-Tahun (2026 - 2036) -->
+    <div>
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full badge-emerald text-xs font-bold tracking-widest uppercase">
+          <span>Target Jangka Panjang Proyek</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          Peta Jalan Strategis <span class="emerald-gradient-text">2026 s/d 2036</span>
+        </h2>
+        <p class="text-stone-300 text-base sm:text-lg font-light">
+          Arah pengembangan dari fondasi proyek awal hingga menjadi Pilot Project Percontohan Sulawesi Selatan.
+        </p>
+      </div>
+
+      <!-- Multi-Year Timeline Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {multiYearMilestones.map((item) => (
+          <div class="glass-card glass-card-hover p-6 rounded-2xl border border-emerald-800/40 space-y-3 relative group">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-black text-amber-400 gold-gradient-text">
+                {item.year}
+              </span>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-900 text-emerald-300 border border-emerald-700/50">
+                {item.badge}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
+              {item.title}
+            </h3>
+            <p class="text-xs text-stone-300 font-light leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Header 2: 7 Dokumen Induk Project Management Book -->
+    <div>
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full badge-gold text-xs font-bold tracking-widest uppercase">
+          <span>Standar Dokumentasi Profesional</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          7 Dokumen Induk <span class="gold-gradient-text">Project Management Book</span>
+        </h2>
+        <p class="text-stone-300 text-base sm:text-lg font-light">
+          Setiap aspek tata kelola proyek disusun dalam standar buku profesional berlisensi dan terstruktur.
+        </p>
+      </div>
+
+      <!-- 7 Books Grid Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {standardBooks.map((book) => (
+          <div class="glass-card glass-card-hover p-6 rounded-2xl border border-emerald-800/40 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40">
+                  {book.bookNo}
+                </span>
+                <span class="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+                  {book.code}
+                </span>
+              </div>
+              <h3 class="text-base font-bold text-white">
+                {book.title}
+              </h3>
+              <p class="text-xs text-stone-300 font-light leading-relaxed">
+                {book.description}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-emerald-800/40 flex items-center justify-between text-[11px] text-stone-400">
+              <span>Status: Terstandardisasi</span>
+              <span class="text-amber-400 font-bold">PT ARKA 2026 ✓</span>
+            </div>
+          </div>
+        ))}
+
+        <!-- Standard QR Code Architecture Card -->
+        <div class="glass-card p-6 rounded-2xl border border-amber-500/50 bg-gradient-to-br from-amber-950/40 to-emerald-950/60 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="text-xs font-black uppercase tracking-wider text-amber-400">
+              Sistem Kodifikasi & QR Code
+            </span>
+            <h3 class="text-lg font-bold text-white">
+              Identitas Digital Aset & Blok
+            </h3>
+            <p class="text-xs text-stone-300 font-light">
+              Seluruh data fisik (peta, blok, tanaman, irigasi, solar panel) terhubung dengan label QR Code dan tersimpan di master database.
+            </p>
+          </div>
+
+          <!-- Document Code Pills -->
+          <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+            {documentCodes.map((doc) => (
+              <div class="bg-emerald-950/90 p-2 rounded border border-emerald-700/50 text-stone-200">
+                <span class="text-amber-400 font-bold block">{doc.code}</span>
+                <span class="text-stone-400 truncate block">{doc.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>

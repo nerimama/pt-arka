@@ -63,18 +63,81 @@ export interface RoadmapStage {
   status: 'Complete' | 'In Progress' | 'Planned';
 }
 
+export interface MultiYearMilestone {
+  year: string;
+  title: string;
+  description: string;
+  badge: string;
+}
+
+export interface StandardBook {
+  bookNo: string;
+  title: string;
+  description: string;
+  code: string;
+}
+
+export interface DocumentCode {
+  code: string;
+  name: string;
+  category: string;
+}
+
 export const companyInfo = {
   name: "PT ARKA NAGA WULENG TANETE TIAN XIA",
   shortName: "PT ARKA",
+  motto: "Satu Peluru Harapan",
+  projectVision: "ARKA SMART AGROFORESTRY & HILL ECOSYSTEM DEVELOPMENT",
   tagline: "Membangun masa depan rempah dunia dari akar yang kuat di Sulawesi Selatan.",
   headline: "Pengelolaan Lahan Agroforestri Multistrata Lereng 60° Berbasis PLTS Off-Grid & Pompanisasi Vertikal",
-  location: "Sulawesi Selatan, Indonesia",
-  projectSize: "1.5 Hektar",
+  location: "Kabupaten Barru & Sulawesi Selatan, Indonesia",
+  projectSize: "1.5 Hektar (Kawasan Percontohan)",
   standardYear: "2026",
   totalInvestment: 271700000,
   formattedInvestment: "Rp 271,7 Juta",
   vision: "Menjadi Model Nasional Pengelolaan Lahan Lereng Berkelanjutan yang Mengintegrasikan Energi Terbarukan, Kesejahteraan Masyarakat Petani, dan Kualitas Rempah Dunia."
 };
+
+export const declarationData = {
+  title: "Deklarasi 17 Agustus 2026",
+  subtitle: "Kemerdekaan Kelompok Tani Hutan Desa (HD)",
+  quote: "Setiap langkah di lapangan dicatat. Setiap data menjadi dasar keputusan. Setiap keputusan membawa manfaat bagi masyarakat dan kelestarian alam.",
+  whyBuilt: "Proyek ini lahir dari keyakinan bahwa lahan lereng dapat dikelola secara produktif tanpa mengorbankan kelestarian alam. Melalui pendekatan agroforestri, konservasi tanah dan air, pemanfaatan energi terbarukan, serta tata kelola berbasis data, kawasan ini diharapkan menjadi contoh bahwa pembangunan ekonomi dapat berjalan seiring dengan pelestarian lingkungan dan pemberdayaan masyarakat.",
+  freedoms: [
+    { title: "Dokumentasi Digital", desc: "Kemerdekaan dari pengelolaan yang tidak terdokumentasi" },
+    { title: "Sistem Otomatisasi", desc: "Kemerdekaan dari ketergantungan pada pencatatan manual" },
+    { title: "Tata Kelola Profesional", desc: "Kemerdekaan menuju sistem manajemen korporat modern" },
+    { title: "Nilai Tambah Petani", desc: "Kemerdekaan petani melalui peningkatan kapasitas & nilai tambah komoditas" }
+  ]
+};
+
+export const multiYearMilestones: MultiYearMilestone[] = [
+  { year: "2026", title: "Fondasi Proyek & Digitalisasi", description: "Perampungan pemetaan batas lahan, pembentukan struktur Project Management Book, sistem QR Code, dan inisialisasi master database.", badge: "Fase 0 (Sekarang)" },
+  { year: "2027", title: "Infrastruktur & Penanaman", description: "Pemasangan sistem PLTS Off-Grid 5 kWp, jaringan pompa vertikal, terasering anti-erosi, dan penanaman komoditas utama.", badge: "Fase Konstruksi" },
+  { year: "2028", title: "Produksi Awal Rempah", description: "Panen perdana Sereh Wangi dan Cabe Jamu fase awal serta optimalisasi irigasi tetes presisi.", badge: "Fase Produksi" },
+  { year: "2029", title: "Pengolahan Hasil & Atsiri", description: "Pembangunan unit penyulingan minyak atsiri dan pengolahan pasca-panen rempah grade ekspor.", badge: "Fase Downstream" },
+  { year: "2030", title: "Kemitraan Pemerintah & Pasar", description: "Penguatan kerjasama strategis dengan kementerian, pemerintah daerah, serta off-taker pasar internasional.", badge: "Fase Skala Pasar" },
+  { year: "2031–2036", title: "Smart Agroforestry Center", description: "Replikasi model ke seluruh Kabupaten Barru & Sulawesi Selatan sebagai pusat pelatihan petani dan studi banding nasional.", badge: "Visi 10 Tahun" }
+];
+
+export const standardBooks: StandardBook[] = [
+  { bookNo: "Buku 1", title: "Project Management Book", description: "Dokumen induk tata kelola, filosofi, dan manual operasional proyek.", code: "ARKA-PMB-001" },
+  { bookNo: "Buku 2", title: "Master Plan & Site Development", description: "Peta tata guna lahan, zonasi blok, dan tata letak kawasan agroforestri.", code: "ARKA-MP-001" },
+  { bookNo: "Buku 3", title: "Detail Engineering Design (DED)", description: "Desain teknis detail instalasi PLTS 5 kWp, perpipaan vertikal, dan terasering.", code: "ARKA-DED-001" },
+  { bookNo: "Buku 4", title: "RAB, BoQ & Jadwal Pelaksanaan", description: "Rincian biaya Rp 271.7M, Bill of Quantities, dan timeline eksekusi.", code: "ARKA-RAB-001" },
+  { bookNo: "Buku 5", title: "Analisis Finansial & Proposal Investasi", description: "Valuasi proyek, cashflow 10 tahun, NPV, IRR, dan pitch deck investor.", code: "ARKA-FIN-001" },
+  { bookNo: "Buku 6", title: "SOP Operasional & Sistem Digital", description: "Prosedur operasional standar, arsitektur QR Code asset, dan dashboard GIS.", code: "ARKA-SOP-001" },
+  { bookNo: "Buku 7", title: "Monitoring, Evaluasi & Laporan Berkala", description: "Sistem pengawasan dampak ekologi, audit berkala, dan laporan kinerja.", code: "ARKA-MON-001" }
+];
+
+export const documentCodes: DocumentCode[] = [
+  { code: "ARKA-MP-001", name: "Master Plan Kawasan", category: "Perencanaan" },
+  { code: "ARKA-CT-001", name: "Peta Kontur & GIS Lereng", category: "Survey & Topografi" },
+  { code: "ARKA-BLK-001", name: "Pembagian Blok Lahan", category: "Tata Guna Lahan" },
+  { code: "ARKA-IRG-001", name: "Sistem Irigasi Vertikal", category: "Infrastruktur Air" },
+  { code: "ARKA-SOL-001", name: "PLTS Off-Grid 5 kWp", category: "Energi Terbarukan" },
+  { code: "ARKA-QR-001", name: "Sistem Penomoran QR Code", category: "Digitalisasi Aset" }
+];
 
 export const keyMetrics: Metric[] = [
   {
@@ -107,23 +170,23 @@ export const visionPillars: VisionPillar[] = [
   {
     title: "Konservasi Lereng Multistrata",
     subtitle: "Anti-Erosi & Restorasi Ekosistem",
-    description: "Memanfaatkan sistem perakaran komoditas bertingkat untuk mengikat struktur tanah pada kemiringan 60°, mencegah erosi tanah secara permanen tanpa merusak struktur alami lereng.",
+    description: "Menjaga hutan, menjaga mata air, dan menjaga tanah dengan memanfaatkan perakaran komoditas bertingkat untuk mengikat tanah lereng 60°.",
     icon: "shield-check",
     highlightText: "Mencegah longsor & menjaga kesuburan humus topsoil"
   },
   {
     title: "Sinergi Energi Terbarukan",
     subtitle: "PLTS Off-Grid & Pompanisasi Vertikal",
-    description: "Mengintegrasikan pembangkit listrik tenaga surya 5 kWp tanpa emisi dan biaya bahan bakar untuk menggerakkan pompa vertikal presisi menjangkau elevasi tinggi.",
+    description: "Mengintegrasikan pembangkit listrik tenaga surya 5 kWp tanpa emisi dan biaya bahan bakar untuk menggerakkan pompa vertikal presisi.",
     icon: "zap",
     highlightText: "Efisiensi energi 100% ramah lingkungan & bebas biaya solar"
   },
   {
-    title: "Kesejahteraan Sosial Tripartit",
-    subtitle: "Pemberdayaan Petani & BUMDes",
-    description: "Membangun ekosistem bisnis inklusif yang menghubungkan perusahaan, BUMDes lokal, dan pemilik lahan untuk kepastian pasar ekspor dan bagi hasil yang adil.",
+    title: "Tata Kelola & Kesejahteraan",
+    subtitle: "Digitalisasi, Transparansi & Kemitraan",
+    description: "Perencanaan yang terstruktur, pencatatan berbasis QR Code, dan transparansi untuk membuka lapangan kerja serta meningkatkan pendapatan petani.",
     icon: "users",
-    highlightText: "Skema kemitraan berkeadilan & berkelanjutan"
+    highlightText: "Skema kemitraan berkeadilan & digitalisasi asset"
   }
 ];
 
@@ -241,16 +304,16 @@ export const partnershipRoles: PartnerRole[] = [
       "Manajemen operasional & pendampingan teknis agroforestri profesional",
       "Investasi penyediaan teknologi PLTS Off-Grid 5 kWp & Pompa Vertikal",
       "Jaminan off-taker (penyerapan hasil panen) & akses rantai pasok ekspor global",
-      "Standarisasi kualitas komoditas bebas kimia sintesis"
+      "Penerapan sistem digital QR Code & Master Book standar proyek 2026"
     ]
   },
   {
-    title: "BUMDes Lokal",
+    title: "BUMDes / Kelompok Tani HD",
     entity: "Mitra Kelembagaan Desa",
     color: "amber",
     icon: "landmark",
     responsibilities: [
-      "Koordinasi kelembagaan tingkat desa & legalitas perizinan lokal",
+      "Koordinasi kelembagaan tingkat desa & Kemerdekaan Kelompok Tani HD",
       "Pengawasan operasional lapangan dan mediasi sosial masyarakat",
       "Pengelolaan dana bagi hasil desa untuk pembangunan infrastruktur lokal",
       "Integrasi program ketahanan pangan & ekonomi desa"
@@ -265,7 +328,7 @@ export const partnershipRoles: PartnerRole[] = [
       "Penyediaan hak guna lahan lereng 60° (1.5 Hektar proyek awal)",
       "Tenaga kerja utama pengelolaan & perawatan tanaman harian",
       "Penerima porsi bagi hasil terbesar dari keuntungan panen komoditas",
-      "Transfer teknologi budidaya rempah organik modern"
+      "Peningkatan kapasitas lewat pelatihan di ARKA Smart Agroforestry Center"
     ]
   }
 ];
@@ -277,12 +340,12 @@ export const rabItems: RABItem[] = [
     description: "Persiapan Lahan & Land Clearing (Terasering Lereng 60°)",
     cost: 25000000,
     percentage: 9.2,
-    specification: "Pembersihan semak, pemetaan kontur GIS, pembuat galengan terasering anti-erosi"
+    specification: "Pembersihan semak, pemetaan kontur GIS (ARKA-CT-001), pembuat galengan terasering anti-erosi"
   },
   {
     id: 2,
     category: "Teknologi Energi & Air",
-    description: "Sistem PLTS Off-Grid Mandiri 5 kWp",
+    description: "Sistem PLTS Off-Grid Mandiri 5 kWp (ARKA-SOL-001)",
     cost: 65000000,
     percentage: 23.9,
     specification: "Solar panel 5 kWp monokristalin, inverter hybrid, battery storage capacity & mounting frame"
@@ -290,7 +353,7 @@ export const rabItems: RABItem[] = [
   {
     id: 3,
     category: "Teknologi Energi & Air",
-    description: "Sistem Pompanisasi Vertikal & Distribusi Irigasi Tetes",
+    description: "Sistem Pompanisasi Vertikal & Distribusi Irigasi Tetes (ARKA-IRG-001)",
     cost: 45000000,
     percentage: 16.6,
     specification: "Submersible pump 80m head, tandon elevasi puncak 5000L, perpipaan & drip emitter 1.5 Ha"
@@ -362,7 +425,7 @@ export const roadmapStages: RoadmapStage[] = [
     stage: "Tahap B",
     title: "Engineering Design & Master Plan",
     duration: "Bulan 1 - 2",
-    description: "Perancangan teknis detail layout terasering, pemetaan kontur GIS, desain kapasitas PLTS 5 kWp, dan spesifikasi pompanisasi vertikal.",
+    description: "Perancangan teknis detail layout terasering, pemetaan kontur GIS (ARKA-CT-001), desain kapasitas PLTS 5 kWp, dan spesifikasi pompanisasi vertikal.",
     deliverables: [
       "Peta Kontur & Land Use GIS 1.5 Ha",
       "Blue Print Teknik PLTS & Pompanisasi Vertikal",
@@ -384,13 +447,13 @@ export const roadmapStages: RoadmapStage[] = [
   },
   {
     stage: "Tahap D",
-    title: "Investor Package & Eksekusi Lapangan",
+    title: "Investor Package & Project Management Book",
     duration: "Bulan 3+",
-    description: "Penerbitan proposal investasi resmi, Executive Summary, Pitch Deck Kemitraan BUMDes, penandatanganan akad Tripartit, dan launching groundbreaking.",
+    description: "Penerbitan 7 Dokumen Induk resmi (Project Management Book, Master Plan, SOP Digital QR Code), pitch deck investor, dan launching groundbreaking.",
     deliverables: [
-      "Dokumen Proposal Investasi Premium",
+      "Dokumen Induk Buku 1 s/d Buku 7",
       "Executive Summary & Pitch Deck Investor",
-      "MoU Kemitraan Tripartit (PT ARKA, BUMDes, Petani)"
+      "MoU Kemitraan Tripartit (PT ARKA, BUMDes, Petani HD)"
     ],
     status: "Planned"
   }
